@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Даня | Відеомейкер & Web-Developer</title>
+    <style>
+        /* Загальні стилі та обнулення */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0f0f13;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Шапка сайту (Навігація) */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 19, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #232329;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff4b2b, #ff416c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff4b2b;
+        }
+
+        .tiktok-nav-btn {
+            background: #00f2fe;
+            color: #000 !important;
+            padding: 6px 15px;
+            border-radius: 15px;
+            font-weight: 600 !important;
+            transition: transform 0.3s !important;
+        }
+
+        .tiktok-nav-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Головний екран (Hero Section) */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            background: radial-gradient(circle at center, #1a1a24 0%, #0f0f13 100%);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            color: #8a8a98;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #ff4b2b, #ff416c);
+            border-radius: 25px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 75, 43, 0.3);
+        }
+
+        /* Секція "Про мене" */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: #ff4b2b;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .about-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: #c2c2d6;
+        }
+
+        /* Секція "Співпраця та Партнери" */
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .company-card {
+            background: #16161e;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #232329;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .company-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff4b2b;
+        }
+
+        .company-card h3 {
+            font-size: 1.4rem;
+            color: #ffffff;
+        }
+
+        /* Форма зв'язку та Контакти */
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quick-contacts {
+            text-align: center;
+            font-size: 1.2rem;
+            background: #16161e;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #232329;
+        }
+
+        .quick-contacts a {
+            color: #ff4b2b;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .quick-contacts a:hover {
+            opacity: 0.8;
+        }
+
+        .contact-form {
+            background: #16161e;
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #232329;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #8a8a98;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: #0f0f13;
+            border: 1px solid #232329;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #ff4b2b;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #ff4b2b, #ff416c);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid #232329;
+            color: #8a8a98;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            color: #fff;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #ff4b2b;
+        }
+
+        /* Адаптивність для мобільних */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">DANNY.DEV</div>
+            <ul class="nav-links">
+                <li><a href="#home">Головна</a></li>
+                <li><a href="#about">Про мене</a></li>
+                <li><a href="#portfolio">Компанії</a></li>
+                <li><a href="#contact">Контакти</a></li>
+                <li><a href="https://www.tiktok.com/@7200shalenuydany" target="_blank" class="tiktok-nav-btn">TikTok</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Привіт, я Даня</h1>
+            <p>Відеомейкер & Творець веб-сайтів</p>
+            <a href="#contact" class="btn">Замовити проєкт</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Про мене</h2>
+        <div class="about-text">
+            <p>Я народився 30 серпня 2013 року. Попри молодий вік, я активно займаюся зйомкою та монтажем відео, а також розробкою сучасних, функціональних веб-сайтів. Поєднуючи візуальне мистецтво та програмування, я допомагаю брендам заявляти про себе в інтернеті.</p>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2 class="section-title">Досвід співпраці</h2>
+        <div class="companies-grid">
+            <div class="company-card">
+                <h3>Auto House Lviv</h3>
+            </div>
+            <div class="company-card">
+                <h3>Auto House West</h3>
+            </div>
+            <div class="company-card">
+                <h3>Rovertech</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Зв'язатися зі мною</h2>
+        
+        <div class="contact-container">
+            <div class="quick-contacts">
+                <p>📞 Телефон: <a href="tel:+380689236518">+380 68 923 6518</a></p>
+                <p>📱 TikTok: <a href="https://www.tiktok.com/@7200shalenuydany" target="_blank">@7200shalenuydany</a></p>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Ваше ім'я</label>
+                    <input type="text" id="name" required placeholder="Введіть ваше ім'я">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email / Telegram</label>
+                    <input type="text" id="email" required placeholder="@username або email">
+                </div>
+                <div class="form-group">
+                    <label for="message">Повідомлення</label>
+                    <textarea id="message" rows="5" required placeholder="Опишіть ваше завдання..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Надіслати повідомлення</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Даня. Усі права захищені. Створено з пристрастю до коду та відео.</p>
+        <div>
+            <a href="tel:+380689236518">Тел: +380689236518</a> | 
+            <a href="https://www.tiktok.com/@7200shalenuydany" target="_blank">TikTok: @7200shalenuydany</a>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            
+            alert(`Дякую, ${name}! Твоє повідомлення успішно надіслано. Даня зв'яжеться з тобою найближчим часом.`);
+            
+            this.reset();
+        });
+    </script>
+</body>
+</html>
